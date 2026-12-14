@@ -1,6 +1,5 @@
 // MAVERICK TEVES
 
-
 const supabase = require('../config/supabaseClient');
 
 async function getAllOrders() {
