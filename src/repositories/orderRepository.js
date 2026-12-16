@@ -32,22 +32,7 @@ async function getOrderById(orderId) {
     return data;
 }
 
-async function createOrder(order) {
-    const { data, error } = await supabase
-        .from('orders')
-        .insert(order)
-        .select()
-        .single();
-
-    if (error) {
-        throw error;
-    }
-
-    return data;
-}
-
 module.exports = {
     getAllOrders,
-    getOrderById,
-    createOrder
+    getOrderById
 };
