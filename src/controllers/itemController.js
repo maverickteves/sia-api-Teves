@@ -1,8 +1,8 @@
 const itemService = require('../services/itemService');
 
-export async function getAllItems(req, res) {
+async function getAllItems(req, res) {
     try {
-        const items = await itemService.fetchAllitem();
+        const items = await itemService.getAllItems();
         
         return res.status(200).json(
             {
@@ -18,9 +18,9 @@ export async function getAllItems(req, res) {
     }
 }
 
-export async function getItemById(req, res) {
+async function getItemById(req, res) {
     try {
-        const { id } = req.params.id;
+        const { id } = req.params;
 
         const item = await itemService.getItemById(id);
 
